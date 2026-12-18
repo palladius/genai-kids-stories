@@ -21,6 +21,12 @@ ENV RAILS_LOG_TO_STDOUT="1" \
 # Copy updated application code
 COPY . .
 
+# 2026-12 security bump (Rails 8.0, Devise 5, Turbo 8...): the base image ships the OLD gems/node_modules,
+# so install only the delta and rebuild JS/CSS assets against the new lockfiles.
+RUN bundle install && \
+    yarn install --frozen-lockfile && \
+    SECRET_KEY_BASE_DUMMY=1 bundle exec rails assets:precompile
+
 # Precompile bootsnap code for faster boot times
 RUN bundle exec bootsnap precompile --gemfile app/ lib/
 

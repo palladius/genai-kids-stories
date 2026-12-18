@@ -1,12 +1,12 @@
 source 'https://rubygems.org'
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
-ruby '3.2.0'
+ruby '~> 3.2.0'
 # ruby "3.1.2"
 
 ############
 # Riccardo
-gem 'image_processing', '>= 1.2' # for ActiveStorage https://guides.rubyonrails.org/active_storage_overview.html
+gem 'image_processing', '>= 2.0.3' # for ActiveStorage https://guides.rubyonrails.org/active_storage_overview.html
 gem 'lolcat' # just for fun.
 # From: https://edgeguides.rubyonrails.org/active_storage_overview.html#google-cloud-storage-service
 gem 'daemons' # depends on the above
@@ -21,7 +21,7 @@ gem 'google-cloud-translate' # ATTENTZION!!!
 # * googleauth (1.6.0) -> becomes   googleauth (0.17.1)
 # * faraday (2.7.7) -> becomes  faraday (1.2.0)
 gem 'redcarpet' # to parse markdown, returned by GenAI
-gem 'ruby-vips' # needed to makje ActiveStorage work well
+gem 'ruby-vips', require: false # loaded lazily by ActiveStorage/image_processing; needed to makje ActiveStorage work well
 gem 'will_paginate', '~> 4.0' # to paginate too many pages...
 # Added bootstrap 5.3.0
 # Not strictly needed - i can do it by bash :)
@@ -33,16 +33,16 @@ gem 'htmx-rails' # https://github.com/rootstrap/htmx-rails
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 # gem 'rails', '~> 7.0.5'
-gem 'rails', '~> 7.1.3'
+gem 'rails', '~> 8.0.5', '>= 8.0.5.2' # security: 7.1 is EOL
 
 # The original asset pipeline for Rails [https://github.com/rails/sprockets-rails]
 gem 'sprockets-rails'
 
 # Use sqlite3 as the database for Active Record
-gem 'sqlite3', '~> 1.4'
+gem 'sqlite3', '>= 2.1'
 
 # Use the Puma web server [https://github.com/puma/puma]
-gem 'puma', '>= 6.4.2'
+gem 'puma', '>= 6.4.3'
 
 # Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]
 gem 'importmap-rails'
@@ -99,13 +99,16 @@ group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem 'capybara'
   gem 'selenium-webdriver'
-  gem 'webdrivers'
+  # gem 'webdrivers' # deprecated: selenium-webdriver >= 4.11 manages drivers itself
 end
 
-gem 'devise', '~> 4.9'
+gem 'devise', '>= 5.0.4'
 
-gem 'actionpack', '>= 7.0.5.1'
+gem 'actionpack', '>= 8.0.5.2'
 
 gem 'cssbundling-rails', '~> 1.2'
 
 gem 'jsbundling-rails', '~> 1.1'
+
+# json 3.x drops the quirks_mode kwarg still passed by ActiveSupport::JSON.decode in Rails 8.0 (500s on every page)
+gem 'json', '~> 2.10'

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_09_17_100333) do
+ActiveRecord::Schema[8.0].define(version: 2023_09_17_100333) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -54,8 +54,21 @@ ActiveRecord::Schema[7.0].define(version: 2023_09_17_100333) do
     t.index ["priority", "run_at"], name: "delayed_jobs_priority"
   end
 
-# Could not dump table "kids" because of following StandardError
-#   Unknown type '' for column 'avatar'
+  create_table "kids", force: :cascade do |t|
+    t.string "name"
+    t.string "surname"
+    t.string "nick"
+    t.string "visual_description"
+    t.boolean "is_male"
+    t.date "date_of_birth"
+    t.text "internal_info"
+    t.integer "user_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "favorite_language"
+    t.boolean "active", default: true
+    t.text "interests"
+  end
 
   create_table "stories", force: :cascade do |t|
     t.string "title"
