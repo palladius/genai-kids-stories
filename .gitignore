@@ -53,3 +53,7 @@ app/views/stories/index.html.erb.originale
 ruby-output.mp3
 tmp-speech.mp3
 .yarn
+
+# cssbundling/jsbundling pick bun when installed locally: we use yarn v1 (see packageManager)
+/bun.lock
+/bun.lockb
